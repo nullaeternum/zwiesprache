@@ -83,6 +83,39 @@ If they ask you to translate a book, you can write the English and add it with `
 export a chapter, add `"en"` to each line, import it. Work chapter by chapter and keep names and tone consistent. It is a lot
 of text: say so first. Existing English is kept unless they ask you to replace it.
 
+## Reading a scan better than the app does
+
+The app reads scans with Apple's text recognition: good for clear modern print, poor for Fraktur and bad scans. If they ask you
+for a better version, look at the pages yourself and make an EPUB.
+
+1. **First** look for a ready EPUB (Project Gutenberg, German Wikisource). If there is none, say that the pictures of the pages go
+   to the company that runs you and that a whole book uses a lot of allowance or credit. Ask whether they may copy this book. Do
+   one chapter, show it to them, and go on only if they are happy with it.
+2. **Make a picture of each page**, in a folder outside this project:
+
+   ```bash
+   "$HOME/Library/Application Support/Zwiesprache/venv/bin/python" -c 'import pathlib, pymupdf, sys; out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); [p.get_pixmap(dpi=200).save(out / f"{n:04}.png") for n, p in enumerate(pymupdf.open(sys.argv[1]), 1)]' "/path/to/scan.pdf" "$HOME/scan-pages"
+   ```
+
+3. **Share out the pages** if you can run several agents: 10 to 20 pages each, a few agents at a time. Each writes one text file per
+   page (`0001.txt`) and gets these rules:
+   - Write down exactly what is printed. Keep the old spelling. Do not correct, modernise, shorten, translate or fill in from memory.
+   - Enlarge a doubtful place first. Mark what still cannot be read as `[?]` instead of guessing.
+   - Leave out page numbers and running headers. One empty line between paragraphs. Start a chapter title with `# ` and a footnote
+     with `[note] `.
+   - Join words divided at the end of a line. If the last paragraph goes on over the page, end the file with `[goes on]`; keep the
+     hyphen of a word divided there.
+   - Fraktur: ſ is s, ⸗ is a hyphen, and these are easily confused: ſ/f, A/U, B/V, K/R, N/R, S/E/G, T/L/C, k/t, x/r.
+4. **Put it together and check it.** No page missing or twice; paragraphs and words joined across pages; footnotes out of the
+   running text. Compare some pages from the beginning, middle and end with their pictures, and every `[?]`. Tell the person what
+   stayed unclear.
+5. **Make the EPUB:** one XHTML file per chapter, its title in `<h1>`, each paragraph in `<p>`, language `de`, with title
+   (`dc:title`) and author (`dc:creator`). `epub()` in `tests/sample.py` writes the smallest one the app accepts. Save it next to
+   the scan; the person drags it onto the window. Do not make a PDF: a hidden text layer in a scanned PDF is often ignored.
+6. When they are happy with the book, offer to delete the folder with the pictures and text files.
+
+The new book starts without the reading position and the translations of the old one. Words they saved stay.
+
 ## When something does not work
 
 - **Logs:** `~/Library/Application Support/Zwiesprache/logs/`.

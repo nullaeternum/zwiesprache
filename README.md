@@ -6,7 +6,7 @@ You bring your own EPUB and PDF books. A personal project, shared as it is.
 ![A page of the reader: each German paragraph with its English below](docs/reader.png)
 
 - **Your books.** Import EPUB or PDF: drag them onto the window or press ⌘O. Scanned PDFs are read with the text
-  recognition built into macOS, on your Mac.
+  recognition built into macOS, on your Mac. It is good, not perfect: see [Scanned books](#scanned-books).
 - **Read aloud** in both languages with natural voices. The sentence being spoken is lit and the spoken word gets a box.
   Speed, voices, order and pauses are yours to set.
 - **English while you read (optional).** Let a local AI model, Claude or ChatGPT translate the page you are on.
@@ -43,6 +43,36 @@ Open this folder with Claude Code, Codex or another assistant that can run comma
 
 This sets up the Python engine, builds the app and puts it into Applications. Run it again after changing or updating
 the code. Your library is kept.
+
+## Scanned books
+
+An EPUB, or a PDF with real text, is always better than a scan. For a scan, the app uses Apple's text recognition, set to
+German and English. It is free and private, but it makes mistakes:
+
+- **Clear modern print** usually comes out well, with a wrong letter here and there.
+- **Fraktur, the old German type, comes out badly.** On a test page more than one word in four was wrong: *Tauben* became
+  *Sauben*.
+- **Blurred, crooked or dark pages, handwriting, notes in the margin, footnotes and tables** can come out wrong or in the
+  wrong order.
+- On macOS 26 or later, built with Xcode 26 tools or later, it also understands the layout of a page. Older Macs read line by
+  line. If some pages could not be read, the app says which ones.
+
+Look through a few pages before you start a long book. If there are too many mistakes:
+
+1. **Look for a ready EPUB.** Many old German books are free at [Project Gutenberg](https://www.gutenberg.org) and
+   [German Wikisource](https://de.wikisource.org).
+2. **Let an AI assistant read the pages.** Claude Code, Codex and others can look at the pictures of the pages and write down
+   the text, often much better than ordinary text recognition. Open this folder with one and say:
+
+   > Read AGENTS.md, then make an EPUB from my scan at (where the file is). Split the pages among several agents.
+
+   The pictures of the pages go to the company behind the assistant, and a whole book uses a lot of your allowance or credit, so
+   try one chapter first. An assistant can misread or skip things too, and may decline to copy a book that is still in
+   copyright. Do this only with books you have the right to copy.
+3. **Use another OCR program**, one with a Fraktur mode for old books. Save its result as **EPUB, not PDF**: in a scanned PDF
+   the app often ignores the hidden text of other programs and reads the pictures again itself.
+
+Then import the EPUB as a new book.
 
 ## English translations
 
@@ -145,9 +175,6 @@ own devices privately and encrypts the connection.
 
 ## Good to know
 
-- **Scans.** Text recognition uses Apple's own and is set to German and English. On macOS 26 or later, built with Xcode 26
-  tools or later, it also understands the layout of a page; older Macs read line by line. A scan whose pages could not all
-  be read says which ones were left out.
 - **Older systems.** The underlines and the box around the spoken word need Safari 17.2 or iOS 17.2. If they are missing,
   install the latest Safari or iOS update. Everything else works without them.
 - **Backups.** One a day while the app is open, the last fourteen kept, in `backups/` in the folder above. To restore one,
