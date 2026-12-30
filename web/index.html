@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-layout="interleaved">
+<head>
+<meta charset="utf-8">
+<title>Zwiesprache</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zwiesprache">
+<meta name="theme-color" content="#07080a">
+<link rel="apple-touch-icon" href="/static/img/icon-180.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div id="edgeCap" aria-hidden="true"></div>
+<div id="backdrop" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5.5v13L14.5 12z" fill="currentColor"/></symbol>
+    <symbol id="i-books" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h4v16H4zM9 4h4v16H9z"/><path d="M14.5 5.2l3.7-1 3.9 15.1-3.7 1z"/><path d="M4 7h4M9 7h4M4 17h4M9 17h4"/></g></symbol>
+    <symbol id="i-toc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".9" fill="currentColor"/><circle cx="4" cy="12" r=".9" fill="currentColor"/><circle cx="4" cy="18" r=".9" fill="currentColor"/></g></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5h14M5 8.5h14"/><path d="M7 12.5h10M7 16h10" opacity=".55"/><path d="M5 19.5h14"/></g></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 6h7M3.5 10h7M3.5 14h7M3.5 18h7"/><path d="M13.5 6h7M13.5 10h7M13.5 14h7M13.5 18h7" opacity=".55"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-hoard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/><path d="M10 4.5v6l1.8-1.3 1.8 1.3v-6"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-3.6-5 3.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ribbon-fill" viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-3.6-5 3.6z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="corner" viewBox="0 0 64 64"><g fill="none" stroke="currentColor"><path d="M3 61V3h58" stroke-width="1.3"/><path d="M9 61V9h52" stroke-width=".7" opacity=".7"/><circle cx="22" cy="22" r="8.6" stroke-width=".8"/><circle cx="22" cy="18.2" r="3.6" stroke-width=".9"/><circle cx="25.8" cy="22" r="3.6" stroke-width=".9"/><circle cx="22" cy="25.8" r="3.6" stroke-width=".9"/><circle cx="18.2" cy="22" r="3.6" stroke-width=".9"/><circle cx="22" cy="22" r="1.2" fill="currentColor" stroke="none"/><path d="M3 40h6M40 3v6M9 33.5h4M33.5 9v4" stroke-width=".9"/></g></symbol>
+    <symbol id="arch" viewBox="0 0 40 52"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 51V30C4 19 11 13 20 8C29 13 36 19 36 30V51" stroke-width="1.4"/><path d="M9 51V31C9 23 14 18 20 14.5C26 18 31 23 31 31V51" stroke-width=".8"/><circle cx="20" cy="24.5" r="3" stroke-width=".9"/><circle cx="17" cy="29.8" r="3" stroke-width=".9"/><circle cx="23" cy="29.8" r="3" stroke-width=".9"/><path d="M20 35V51M20 8V1.5M16.8 4.2H23.2" stroke-width=".9"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============================== LIBRARY ============================== -->
+<section id="library" class="view">
+  <button id="libSettings" class="icon lib-settings" title="Settings (⌘,)"><svg><use href="#i-gear"/></svg></button>
+  <header class="lib-head">
+    <div class="sigil">✠</div>
+    <h1 class="brand">Zwiesprache</h1>
+    <p class="motto">Lies in zwei Zungen <span>·</span> <em>read in two tongues</em></p>
+    <div class="flourish"><span>❦</span></div>
+  </header>
+  <div class="lib-actions">
+    <button id="addBook" class="btn btn-seal"><svg><use href="#i-plus"/></svg>Add a book</button>
+    <button id="openWords" class="btn"><svg><use href="#i-hoard"/></svg>Word hoard<span class="badge" id="libDue"></span></button>
+    <span class="hint">EPUB or PDF · or drop files anywhere · press any word while reading to save it</span>
+  </div>
+  <div id="shelf" class="shelf"></div>
+  <input type="file" id="fileInput" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple hidden>
+</section>
+
+<!-- ============================== READER ============================== -->
+<section id="reader" class="view hidden">
+  <header class="topbar chrome">
+    <div class="tb-left">
+      <button id="backBtn" class="icon" title="Library (Esc)"><svg><use href="#i-books"/></svg></button>
+      <button id="tocBtn" class="icon" title="Chapters (C)"><svg><use href="#i-toc"/></svg></button>
+      <button id="wordsBtn" class="icon with-badge" title="Word hoard (W)"><svg><use href="#i-hoard"/></svg><span class="badge" id="readerDue"></span></button>
+      <button id="bmBtn" class="icon" title="Bookmark this page (B)"><svg><use href="#i-ribbon"/></svg></button>
+    </div>
+    <div class="titles">
+      <div id="bookTitle" class="book-title"></div>
+      <div id="chapterTitle" class="chapter-title"></div>
+    </div>
+    <div class="tb-right">
+      <div class="segmented" id="layoutSeg" title="Layout (L)">
+        <button data-layout="interleaved" title="Interleaved — translation under each paragraph"><svg><use href="#i-stack"/></svg><span>Interleaved</span></button>
+        <button data-layout="side" title="Side by side — German left, English right"><svg><use href="#i-columns"/></svg><span>Side by side</span></button>
+      </div>
+      <button id="trBtn" class="icon toggle" title="Show translation (T)"><svg><use href="#i-eye"/></svg></button>
+      <button id="themeBtn" class="icon" title="Cathedral / Mist"><svg><use href="#i-moon"/></svg></button>
+      <button id="setBtn" class="icon" title="Settings"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <button class="turn prev" id="prevPage" title="Previous page (←)"><span>‹</span></button>
+    <article id="page" class="page">
+      <svg class="corner tl"><use href="#corner"/></svg>
+      <svg class="corner tr"><use href="#corner"/></svg>
+      <svg class="corner bl"><use href="#corner"/></svg>
+      <svg class="corner br"><use href="#corner"/></svg>
+      <svg class="crown" aria-hidden="true"><use href="#arch"/></svg>
+      <div id="pageInner" class="page-inner"></div>
+      <div class="folio"><span id="folio"></span><span id="leftInfo" class="left-info"></span></div>
+    </article>
+    <button class="turn next" id="nextPage" title="Next page (→)"><span>›</span></button>
+    <div id="measure" class="page-inner measure" aria-hidden="true"></div>
+  </main>
+
+  <footer class="lectern chrome">
+    <div class="transport">
+      <button id="prevPara" class="icon" title="Previous paragraph (↑)"><svg><use href="#i-prev"/></svg></button>
+      <button id="playBtn" class="seal-btn" title="Read aloud (Space)"><svg><use href="#i-play"/></svg></button>
+      <button id="nextPara" class="icon" title="Next paragraph (↓)"><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="speeds">
+      <label class="speed"><span class="lang">Deutsch</span>
+        <input type="range" id="deRate" min="-50" max="100" step="5" value="0"><output id="deRateOut">1.00×</output></label>
+      <label class="speed"><span class="lang">English</span>
+        <input type="range" id="enRate" min="-50" max="100" step="5" value="0"><output id="enRateOut">1.00×</output></label>
+    </div>
+    <div class="whereabouts">
+      <div class="pagenum" id="pageNum"></div>
+      <div class="progress"><div id="progBar"></div></div>
+      <div class="tstatus" id="tstatus"></div>
+    </div>
+  </footer>
+
+  <aside id="toc" class="drawer left">
+    <div class="drawer-head"><h2 id="tocHead">Chapters</h2><button class="icon close"><svg><use href="#i-x"/></svg></button></div>
+    <div class="toc-tabs"><button data-tab="toc" class="on">Chapters</button><button data-tab="bm">Bookmarks <span id="bmCount"></span></button></div>
+    <div id="coverage" class="coverage"></div>
+    <ol id="tocList" class="toc-list"></ol>
+    <ol id="bmList" class="toc-list bm-list hidden"></ol>
+  </aside>
+</section>
+
+<!-- ============================== SETTINGS (over any view) ============================== -->
+<aside id="settings" class="drawer right">
+  <div class="drawer-head"><h2>Settings</h2><button class="icon close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body">
+    <fieldset>
+      <legend>Appearance</legend>
+      <div class="row"><span>Theme</span>
+        <div class="segmented small" id="themeSeg"><button data-v="dark">Cathedral</button><button data-v="light">Mist</button></div></div>
+      <div class="row"><span>Layout</span>
+        <div class="segmented small" id="layoutSeg2"><button data-v="interleaved">Interleaved</button><button data-v="side">Side by side</button></div></div>
+      <div class="row"><span>Text size</span><input type="range" id="fontSize" min="15" max="30" step="1"><output id="fontSizeOut"></output></div>
+      <label class="row check"><span>Show English translation</span><input type="checkbox" id="showTr"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Voices</legend>
+      <div class="row col"><span>German voice</span>
+        <div class="with-btn"><select id="deVoice"></select><button class="icon" data-preview="de" title="Listen"><svg><use href="#i-speaker"/></svg></button></div></div>
+      <div class="row col"><span>English voice</span>
+        <div class="with-btn"><select id="enVoice"></select><button class="icon" data-preview="en" title="Listen"><svg><use href="#i-speaker"/></svg></button></div></div>
+      <div class="row"><span>German speed</span><input type="range" id="deRate2" min="-50" max="100" step="5"><output id="deRate2Out"></output></div>
+      <div class="row"><span>English speed</span><input type="range" id="enRate2" min="-50" max="100" step="5"><output id="enRate2Out"></output></div>
+      <div class="row col"><span>Reading order</span>
+        <select id="order">
+          <option value="de-en">German, then English</option>
+          <option value="en-de">English, then German</option>
+          <option value="de">German only</option>
+          <option value="en">English only</option>
+        </select></div>
+      <div class="row"><span>Pause between languages</span><input type="range" id="pauseLang" min="0" max="2000" step="50"><output id="pauseLangOut"></output></div>
+      <div class="row"><span>Pause between paragraphs</span><input type="range" id="pausePara" min="0" max="3000" step="50"><output id="pauseParaOut"></output></div>
+      <label class="row check"><span>Read headings aloud</span><input type="checkbox" id="readHeadings"></label>
+      <label class="row check"><span>Highlight the sentence being read</span><input type="checkbox" id="wordHighlight"></label>
+      <label class="row check"><span>… and the word being spoken</span><input type="checkbox" id="highlightWords"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Vocabulary</legend>
+      <div class="row col"><span>Words I already know</span>
+        <select id="knownLevel">
+          <option value="0">Only the words I mark</option>
+          <option value="500">Beginner: the 500 most common</option>
+          <option value="1500">A2: the 1,500 most common</option>
+          <option value="3000">B1: the 3,000 most common</option>
+          <option value="6000">B2: the 6,000 most common</option>
+          <option value="12000">C1: the 12,000 most common</option>
+        </select></div>
+      <label class="row check"><span>Underline words I may not know</span><input type="checkbox" id="markRare"></label>
+      <p class="note">Press a word to save it to your word hoard; mark it there with <b>✓</b> once you know it. Known words and the most common words for your level are not underlined.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Translation</legend>
+      <p class="note" id="trInfo"></p>
+      <div id="aiSet">
+        <div class="row col"><span>Translate the page I am reading</span>
+          <select id="aiProvider">
+            <option value="off">Off</option>
+            <option value="ollama">On this Mac, with Ollama</option>
+            <option value="claude">Claude, with my API key</option>
+            <option value="openai">ChatGPT (OpenAI), with my API key</option>
+          </select></div>
+        <div id="aiBox" class="hidden">
+          <div class="row col"><span>Model</span>
+            <input type="text" id="aiModel" list="aiModels" spellcheck="false" autocomplete="off"><datalist id="aiModels"></datalist></div>
+          <div class="row col" id="aiUrlRow"><span>Ollama's address</span><input type="text" id="aiUrl" spellcheck="false" autocomplete="off"></div>
+          <div class="row col" id="aiKeyRow"><span>API key</span>
+            <div class="with-btn"><input type="password" id="aiKey" autocomplete="off"><button class="btn small" id="aiKeySave">Save</button></div></div>
+          <p class="note" id="aiNote"></p>
+          <div class="row"><button class="btn small" id="aiTest">Try it</button></div>
+          <p class="note" id="aiResult" role="status"></p>
+          <label class="row check"><span>Explain the German words I press</span><input type="checkbox" id="aiWords"></label>
+          <div class="row col" id="aiWordModelRow"><span>Model for words</span>
+            <input type="text" id="aiWordModel" list="aiWordModels" spellcheck="false" autocomplete="off"><datalist id="aiWordModels"></datalist></div>
+          <p class="note">On: pressing a word shows its meaning in that sentence, its grammar, common phrases and examples, with a button to save it. Off: pressing a word just saves it.</p>
+        </div>
+      </div>
+      <p class="note">Only the page you are on and the next one are translated, and the English is kept in your library. Paragraphs without English are read in German only. Reading aloud uses Microsoft Edge voices: the text being read is sent to Microsoft.</p>
+    </fieldset>
+    <fieldset id="phoneSet">
+      <legend>iPhone and iPad</legend>
+      <label class="row check"><span>Read on my iPhone and iPad</span><input type="checkbox" id="phoneAccess"></label>
+      <div id="phoneBox" class="phone-box hidden">
+        <p class="note" id="phoneState"></p>
+        <div id="phonePair">
+          <div id="phoneQr" class="qr"></div>
+          <ol class="note steps">
+            <li id="phoneStep1">Connect the iPhone or iPad to the same Wi-Fi as this Mac.</li>
+            <li>Open the Camera, point it at this code and tap the link: your library opens in Safari.</li>
+            <li>Tap Share, then <b>Add to Home Screen</b>. From then on it opens like an app.</li>
+          </ol>
+          <p class="note phone-url" id="phoneUrl"></p>
+          <p class="note">If the Mac asks whether “Python” may accept incoming connections, choose <b>Allow</b>: that is Zwiesprache's engine. You can change it later in System Settings ▸ Network ▸ Firewall ▸ Options.</p>
+        </div>
+        <label class="row check"><span>Also away from home, with Tailscale</span><input type="checkbox" id="phoneAway"></label>
+        <p class="note" id="awayNote"></p>
+        <div class="row"><button class="btn small" id="phoneNew">New code</button></div>
+      </div>
+      <p class="note">Works while this Mac is awake with Zwiesprache open. While this is on, the Mac stays awake when plugged in; closing the lid still puts it to sleep. On Wi-Fi the connection is not encrypted, so switch it off on public Wi-Fi; through Tailscale it is.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Library</legend>
+      <label class="row check"><span>Reopen my last book on launch</span><input type="checkbox" id="resumeOnLaunch"></label>
+    </fieldset>
+  </div>
+</aside>
+<div id="scrim" class="scrim"></div>
+
+<!-- ============================== WORD HOARD ============================== -->
+<section id="words" class="view hidden">
+  <header class="lib-head">
+    <button id="wordsBack" class="icon back-btn" title="Back (Esc)"><svg><use href="#i-back"/></svg></button>
+    <div class="sigil">✠</div>
+    <h1 class="brand">Wortschatz</h1>
+    <p class="motto">Your word hoard <span>·</span> <em id="wordTotals"></em></p>
+    <div class="flourish"><span>❦</span></div>
+  </header>
+  <div class="lib-actions">
+    <button id="reviseBtn" class="btn btn-seal">Revise <span id="dueCount"></span></button>
+    <input type="text" id="wordSearch" placeholder="Search your words…" spellcheck="false" autocomplete="off">
+  </div>
+  <div id="wordList" class="word-list"></div>
+</section>
+
+<div id="review" class="review hidden">
+  <div class="rv-card">
+    <button class="icon rv-close" title="Stop (Esc)"><svg><use href="#i-x"/></svg></button>
+    <div class="rv-progress" id="rvProgress"></div>
+    <div id="rvBody"></div>
+    <div class="rv-actions">
+      <button id="rvShow" class="btn btn-seal">Show answer <small>Space</small></button>
+      <div class="rv-grades hidden" id="rvGrades">
+        <button data-g="0" class="g-again">Again<small></small></button>
+        <button data-g="1" class="g-hard">Hard<small></small></button>
+        <button data-g="2" class="g-good">Good<small></small></button>
+        <button data-g="3" class="g-easy">Easy<small></small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="dropzone"><div><span>❦</span><p>Drop to add to your library</p></div></div>
+<div id="toast" class="toast" role="status"></div>
+<div id="bmEdit" class="modal hidden"><div class="modal-card">
+  <p class="edit-head">Bookmark</p>
+  <p class="bm-snip" id="bmSnip"></p>
+  <label class="field"><span>Note (optional)</span><textarea id="bmNote" rows="3" spellcheck="true"></textarea></label>
+  <div class="modal-actions"><button class="btn" id="bmCancel">Cancel</button><button class="btn btn-seal" id="bmSave">Save bookmark</button></div>
+</div></div>
+<div id="editBook" class="modal hidden"><div class="modal-card">
+  <p class="edit-head">Book details</p>
+  <label class="field"><span>Title</span><input type="text" id="editTitle" spellcheck="false"></label>
+  <label class="field"><span>Author</span><input type="text" id="editAuthor" spellcheck="false"></label>
+  <div class="modal-actions"><button class="btn" id="editCancel">Cancel</button><button class="btn btn-seal" id="editSave">Save</button></div>
+</div></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><p id="modalText"></p><div class="modal-actions"><button class="btn" id="modalCancel">Cancel</button><button class="btn btn-seal" id="modalOk">OK</button></div></div></div>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/words.js"></script>
+</body>
+</html>
